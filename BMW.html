@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMW Showroom | The Ultimate Driving Machine</title>
+    <style>
+        /* LUXURY SYSTEM DEFAULTS */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505; /* Deep Onyx */
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAVIGATION & HEADER */
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #222;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .hero-text {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: 200;
+            margin: 0;
+        }
+
+        .hero-text span {
+            color: #1c69d4; /* BMW Blue */
+            font-weight: 700;
+        }
+
+        /* THE SHOWROOM GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            padding: 0 40px 80px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* THE CARD DESIGN */
+        .car-card {
+            position: relative;
+            background: #111;
+            border-radius: 2px;
+            overflow: hidden;
+            height: 450px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .car-card:hover {
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        /* CAR IMAGES */
+        .image-wrapper {
+            height: 60%;
+            width: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+            filter: grayscale(30%);
+        }
+
+        .car-card:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        /* CAR DETAILS */
+        .details {
+            padding: 30px;
+            transition: transform 0.4s ease;
+        }
+
+        .car-card:hover .details {
+            transform: translateY(-20px);
+        }
+
+        .details h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+        }
+
+        .details p {
+            color: #888;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+
+        .price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1c69d4;
+        }
+
+        /* HOVER OVERLAY (PURCHASE) */
+        .action-overlay {
+            position: absolute;
+            bottom: -80px; /* Hidden below */
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: #1c69d4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: bottom 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+
+        .car-card:hover .action-overlay {
+            bottom: 0;
+        }
+
+        .btn {
+            background: white;
+            color: #000;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            border: none;
+        }
+
+        .btn:hover {
+            background: #f1f1f1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        BMW WORLDWIDE
+    </header>
+
+    <div class="hero-text">
+        <h1>THE <span>BMW</span> COLLECTION</h1>
+        <p>Pure Performance. Crafted for the Bold.</p>
+    </div>
+
+    <div class="grid">
+        <div class="car-card">
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" alt="BMW M3">
+            </div>
+            <div class="details">
+                <h2>M3 Competition</h2>
+                <p>TwinPower Turbo Inline 6-Cylinder</p>
+                <div class="price">$82,000</div>
+            </div>
+            <div class="action-overlay">
+                <button class="btn" onclick="alert('Proceeding to M3 Reservation...')">Book This Car</button>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=800&q=80" alt="BMW i7">
+            </div>
+            <div class="details">
+                <h2>The i7 Electric</h2>
+                <p>Fully Electric Luxury Sedan</p>
+                <div class="price">$105,700</div>
+            </div>
+            <div class="action-overlay">
+                <button class="btn" onclick="alert('Opening Electric Configuration...')">Book This Car</button>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80" alt="BMW M8">
+            </div>
+            <div class="details">
+                <h2>M8 Gran Coupe</h2>
+                <p>4.4-Liter V8 BMW M TwinPower</p>
+                <div class="price">$135,000</div>
+            </div>
+            <div class="action-overlay">
+                <button class="btn" onclick="alert('Proceeding to M8 Inventory...')">Book This Car</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
